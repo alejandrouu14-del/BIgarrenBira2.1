@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigarrenBira · Eskola-materialaren truke eta mailegu proposamena</title>
+<meta name="description" content="BigarrenBira: ikastetxeko ikasleek erabiltzen ez duten eskola-materiala (liburuak, kalkulagailuak, kirol-materiala) trukatzeko eta mailegatzeko sistema baten proposamena, ikasleen inkestarekin (n = 71).">
+<meta name="theme-color" content="#f2f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a1b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="eu_ES">
+<meta property="og:title" content="BigarrenBira · Eskola-materialaren truke eta mailegu proposamena">
+<meta property="og:description" content="BigarrenBira: ikastetxeko ikasleek erabiltzen ez duten eskola-materiala (liburuak, kalkulagailuak, kirol-materiala) trukatzeko eta mailegatzeko sistema baten proposamena, ikasleen inkestarekin (n = 71).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a5a5f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 24A9 9 0 0 1 33 24'/%3E%3Cpath d='M33 24A9 9 0 0 1 15 24'/%3E%3Cpath d='M29.5 24.5 33 29l3.5-4.5'/%3E%3Cpath d='M11.5 23.5 15 19l3.5 4.5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%23ffb62e'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Laguntza-klaseak (inline estilo errepikatuen ordez) eta ukitzeko helburu minimoak */
+.mt-1 { margin-top: 1rem; } .mt-75 { margin-top: .75rem; } .mt-5 { margin-top: .5rem; } .mt-6 { margin-top: .6rem; } .mt-9 { margin-top: .9rem; }
+.pre-wrap { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .5rem; }
+.pre-box { white-space: pre-wrap; overflow-wrap: anywhere; margin: .75rem 0 0; padding: .75rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .95rem; }
+.alt details > summary, .image-credits > summary, .hero-video summary { cursor: pointer; padding-block: .7rem; }
+.hero-video summary { display: list-item; }
+</style>
+<style>
+/* Kostuen taula (irakurgarriago) eta Etiketak azpiatala */
+.rows--kostu .row--goiburua { display: none; }
+.k-izena { display: grid; gap: .2rem; min-width: 0; }
+.k-xehe { display: grid; gap: .2rem; min-width: 0; font-size: .95rem; color: var(--muted); }
+.k-xehe b { color: var(--text); font-weight: 700; }
+.k-prezioa { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-variant-numeric: tabular-nums; min-width: 0; }
+.k-prezioa strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+.k-prezioa small { display: block; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.k-etik { font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.rows--kostu .row--total { background: var(--primary); color: var(--on-primary); border-top: 0; align-items: center; }
+.rows--kostu .row--total .small, .rows--kostu .row--total .k-etik { color: inherit; opacity: .92; }
+.rows--kostu .row--total .k-prezioa strong { font-size: 1.7rem; }
+@media (min-width: 800px) {
+  .rows--kostu .row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(8rem, .6fr); align-items: center; }
+  .rows--kostu .row--goiburua { display: grid; background: var(--surface-2); border-top: 0; padding-block: .6rem; font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .rows--kostu .row--goiburua > :last-child, .k-prezioa { text-align: right; justify-content: flex-end; }
+  .k-etik { display: none; }
+}
+.etik-sec { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.etik-sec > h3 { font-size: 1.6rem; margin-top: .6rem; }
+.etik-irudia { margin: 1.25rem 0 0; }
+.etik-irudia img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); background: var(--surface-2); }
+.etik-irudia figcaption { margin-top: .6rem; font-size: .95rem; color: var(--muted); max-width: 46rem; }
+.etik-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-top: 1.25rem; }
+.etik-txartela { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.etik-argazkia { background: var(--surface-2); border-bottom: 1px solid var(--line); aspect-ratio: 4 / 3; overflow: hidden; }
+.etik-argazkia img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.etik-grid--testua .etik-argazkia { display: none; }
+.etik-legenda { margin-top: 1.25rem; display: grid; gap: .35rem; }
+.etik-gorputza { padding: 1.1rem 1.25rem 1.25rem; display: grid; gap: .5rem; align-content: start; }
+.etik-gorputza .chip { justify-self: start; }
+.etik-gorputza .chip--ok { border: 1px solid transparent; }
+.etik-gorputza h4 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.2; }
+.etik-gorputza .alt dl { margin-top: .4rem; gap: .7rem; }
+</style>
+<style>
+/* Hasierako bideoa (hero) */
+.hero-video { margin: 0 0 1.25rem; min-width: 0; }
+.hero-video__frame { position: relative; width: min(100%, 24rem, calc(75vh * 9 / 16)); aspect-ratio: 9 / 16; margin-inline: auto; overflow: hidden; border-radius: var(--radius, 12px); border: 1px solid var(--line, #c3d9d6); background: #0b1f21; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+.hero-video video { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; background: #0b1f21; }
+.hero-video__errorea { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; margin: 0; color: #fff; background: rgba(11, 31, 33, .92); }
+.hero-video__errorea[hidden] { display: none; }
+.hero-video__errorea a { color: #ffd37a; }
+.hero-video figcaption, .hero-video details { max-width: 24rem; margin-inline: auto; }
+.hero-video figcaption { margin-top: .6rem; font-size: .95rem; color: var(--muted, #455d5f); }
+.hero-video details { margin-top: .5rem; }
+.hero-video summary { cursor: pointer; font-weight: 700; }
+.hero-video details p { margin-top: .5rem; max-width: 38rem; }
+/* Hero antolaketa: testua eta egoera-koadroa ezkerrean, bideoa eskuinean, goialdean bat eginda (hutsunerik gabe) */
+.hero { align-items: start; }
+.hero-video { margin: 0 0 1.25rem; }
+@media (min-width: 900px) {
+  .hero { align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .hero-side { display: contents; }
+  .hero-text { grid-column: 1; grid-row: 1; }
+  .hero-video { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: start; }
+  .hero > .tracker, .hero-side > .tracker { grid-column: 1; grid-row: 2; margin: 0; align-self: start; }
+}
+</style>
+<style>
+/* Emaitzen grafikoak (CSS hutsa, kanpoko liburutegirik gabe) */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+:root { --ch-yes:#0a5a5f; --ch-yes-t:#ffffff; --ch-no:#8fb8b3; --ch-no-t:#0e2a2c; --ch-dk:#ffb62e; --ch-dk-t:#2a1d00; --ch-na:#cfdcda; --ch-na-t:#1c3234; --ch-track:#e1ecea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ch-yes:#6fd3d8;--ch-yes-t:#04282b;--ch-no:#4f8581;--ch-no-t:#f1fbfa;--ch-dk:#ffc24d;--ch-dk-t:#2a1d00;--ch-na:#3c5658;--ch-na-t:#e6f1ef;--ch-track:#1d3436; } }
+:root[data-theme="dark"] { --ch-yes:#6fd3d8;--ch-yes-t:#04282b;--ch-no:#4f8581;--ch-no-t:#f1fbfa;--ch-dk:#ffc24d;--ch-dk-t:#2a1d00;--ch-na:#3c5658;--ch-na-t:#e6f1ef;--ch-track:#1d3436; }
+.gr-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.gr-kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; margin:0 0 1rem; }
+.gr-tile { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.35rem; padding:1.1rem 1rem; min-width:0; background:var(--surface,#fff); border:1px solid var(--line,#c3d9d6); border-radius:var(--radius,12px); }
+.gr-tile--n { background:var(--ch-yes); border-color:var(--ch-yes); color:var(--ch-yes-t); justify-content:center; }
+.gr-tile--n .gr-tn { color:inherit; opacity:.92; }
+.gr-big { margin:0; font-family:var(--font-display,inherit); font-weight:800; font-size:clamp(2.8rem,8vw,3.6rem); line-height:1; }
+.gr-tl { margin:0; font-weight:700; line-height:1.3; }
+.gr-tn { margin:0; font-size:.92rem; color:var(--muted,#455d5f); }
+.gr-ring { --p:var(--v); width:5.6rem; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; position:relative; background:conic-gradient(var(--ch-yes) calc(var(--p) * 1%), var(--ch-track) 0); transition:--p 1s ease; }
+.gr-ring::before { content:""; position:absolute; inset:.65rem; border-radius:50%; background:var(--surface,#fff); }
+.gr-ring span { position:relative; font-family:var(--font-display,inherit); font-weight:800; font-size:1.25rem; }
+.gr-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); align-items:stretch; }
+.gr-card { min-width:0; }
+.gr-card--wide { grid-column:1 / -1; }
+.gr-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.2rem .75rem; align-items:start; }
+.gr-head h3 { margin:0; font-size:1.02rem; line-height:1.35; }
+.gr-num { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--ch-yes); color:var(--ch-yes-t); font-weight:800; }
+.gr-n { font-size:.82rem; font-weight:700; padding:.15rem .6rem; border-radius:999px; background:var(--ch-track); color:var(--text,#12292b); white-space:nowrap; }
+.gr-stack { display:flex; gap:2px; height:2.3rem; margin-top:1.1rem; border-radius:999px; overflow:hidden; background:var(--ch-track); transition:clip-path .9s ease; }
+.gr-seg { flex:0 0 calc(var(--w) * 1%); min-width:0; display:grid; place-items:center; font-size:.82rem; font-weight:800; overflow:hidden; white-space:nowrap; }
+.gr-c-yes { background:var(--ch-yes); color:var(--ch-yes-t); }
+.gr-c-no  { background:var(--ch-no);  color:var(--ch-no-t); }
+.gr-c-dk  { background:var(--ch-dk);  color:var(--ch-dk-t); }
+.gr-c-na  { background:var(--ch-na);  color:var(--ch-na-t); }
+.gr-legend { list-style:none; margin:.9rem 0 0; padding:0; display:grid; gap:.45rem; }
+.gr-legend li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.6rem; align-items:center; }
+.gr-sw { width:.9rem; height:.9rem; border-radius:4px; }
+.gr-lv { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.gr-rank { display:grid; gap:.8rem; margin-top:1.1rem; }
+.gr-rrow { display:grid; grid-template-columns:minmax(6.5rem,9rem) minmax(0,1fr) auto; gap:.25rem .75rem; align-items:center; }
+.gr-rtrack { height:1.35rem; border-radius:999px; background:var(--ch-track) linear-gradient(90deg, transparent calc(25% - 1px), rgba(127,127,127,.28) 0 25%, transparent 0 calc(50% - 1px), rgba(127,127,127,.28) 0 50%, transparent 0 calc(75% - 1px), rgba(127,127,127,.28) 0 75%, transparent 0); overflow:hidden; }
+.gr-fill { display:block; height:100%; width:calc(var(--w) * 1%); border-radius:999px; transition:width .9s ease; }
+.gr-rval { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.gr-text { margin:1rem 0 0; font-size:.92rem; color:var(--muted,#455d5f); }
+.js-anim .gr-anim:not(.in-view) .gr-stack { clip-path:inset(0 100% 0 0); }
+.js-anim .gr-anim:not(.in-view) .gr-fill { width:0; }
+.js-anim .gr-tile.gr-anim:not(.in-view) .gr-ring { --p:0; }
+.gr-sum { display:grid; gap:1rem; margin-top:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); }
+@media (max-width: 560px) {
+  .gr-rrow { grid-template-columns:minmax(0,1fr) auto; }
+  .gr-rtrack { grid-column:1 / -1; order:3; }
+  .gr-head { grid-template-columns:auto minmax(0,1fr); }
+  .gr-n { grid-column:2; justify-self:start; }
+}
+@media (prefers-reduced-motion: reduce) { .gr-stack, .gr-fill, .gr-ring { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#edukia">Joan edukira</a>
+<div class="wrap">
+
+<header class="top" id="hasiera">
+  <a class="brand" href="#hasiera" aria-label="BigarrenBira, hasierara">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+      <rect class="logo-bg" width="48" height="48" rx="12"/>
+      <path class="logo-ln" d="M15 24A9 9 0 0 1 33 24"/>
+      <path class="logo-ln" d="M33 24A9 9 0 0 1 15 24"/>
+      <path class="logo-ln" d="M29.5 24.5 33 29l3.5-4.5"/>
+      <path class="logo-ln" d="M11.5 23.5 15 19l3.5 4.5"/>
+      <circle class="logo-dot" cx="24" cy="24" r="3"/>
+    </svg>
+    BigarrenBira
+  </a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menua</button>
+  <nav class="nav" id="nav" aria-label="Atal nagusiak">
+    <a href="#arazoa">Arazoa</a>
+    <a href="#proposamena">Proposamena</a>
+    <a href="#funtzionamendua">Funtzionamendua</a>
+    <a href="#inkesta">Inkesta</a>
+    <a href="#emaitzak">Emaitzak</a>
+    <a href="#alternatibak">Alternatibak</a>
+    <a href="#kostuak">Kostuak</a>
+    <a href="#onurak">Onurak eta mugak</a>
+    <a href="#pilotua">Pilotua</a>
+    <a href="#faq">Galdera ohikoak</a>
+    <a href="#ia-egunkaria">Iturriak</a>
+    <a href="ia-erabilera.html">IA erabilera</a>
+  </nav>
+</header>
+
+<main id="edukia">
+
+<section class="hero" aria-labelledby="titulua">
+  <div class="hero-text">
+    <svg class="hero-loop" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M30 100A70 70 0 0 1 170 100"/>
+      <path d="M170 100A70 70 0 0 1 30 100"/>
+      <path d="M156 96 170 112 184 96"/>
+      <path d="M16 104 30 88 44 104"/>
+    </svg>
+    <span class="chip chip--state">Ikerketa-fasea · Prototipoa</span>
+    <h1 id="titulua">Bigarren<span class="bira">Bira</span></h1>
+    <p class="slogan">Erabili berriro, partekatu gehiago.</p>
+    <p class="hero-lead">Andoaingo gure ikastetxean erabili gabe geratzen diren liburuak, kalkulagailuak eta kirol-materiala trukatzeko edo maileguan uzteko sistema bat proposatzen dugu. Inkesta bat egin dugu ikasleen artean benetako beharra dagoen jakiteko, eta emaitzak hemen azaltzen ditugu.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#inkesta">Eman zure iritzia</a>
+      <a class="btn btn--ghost" href="#funtzionamendua">Ikusi nola funtzionatuko lukeen</a>
+    </div>
+  </div>
+
+  <div class="hero-side">
+  <figure class="hero-video" aria-labelledby="bideo-izenburua">
+    <div class="hero-video__frame">
+      <video id="hero-bideoa" controls autoplay muted loop playsinline preload="metadata" aria-describedby="bideo-transkripzioa">
+        <source src="Materialei_bigarren_bizitza_bat.mp4" type="video/mp4">
+        Zure nabigatzaileak ez du bideoa erreproduzitzen. <a href="Materialei_bigarren_bizitza_bat.mp4">Jaitsi bideoa (MP4)</a>, <a href="https://drive.google.com/file/d/1_wUHyqQ8AnuHCksGqZ4VSOFOzv1bONRF/view?usp=sharing" target="_blank" rel="noopener noreferrer">ikusi Google Drive-n</a> edo irakurri beheko transkripzioa.
+      </video>
+      <p class="hero-video__errorea" id="bideo-errorea" role="alert" hidden>Ezin izan dugu bideoa kargatu. <a href="https://drive.google.com/file/d/1_wUHyqQ8AnuHCksGqZ4VSOFOzv1bONRF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ikusi Google Drive-n</a> edo irakurri beheko transkripzioa.</p>
+    </div>
+    <figcaption id="bideo-izenburua">Bideoa: eskola-materialari bigarren aukera bat ematea.</figcaption>
+    <details>
+      <summary>Bideoaren transkripzioa</summary>
+      <p id="bideo-transkripzioa">«Ikasturtea amaitu da, baina zure materialak oraindik erabilgarriak dira. Zergatik bota beste norbaitek erabil ditzakeenean? Partekatu, trukatu eta eman zure materialei beste aukera bat.»</p>
+    </details>
+  </figure>
+   <aside class="card tracker" aria-labelledby="egoera-titulua">
+    <h2 id="egoera-titulua">Proiektuaren egoera</h2>
+    <ul>
+      <li><span>Ideia eta proposamena idatzita</span><span class="chip chip--ok">Egina</span></li>
+      <li><span>Ikasleen inkesta (n = <span id="inkesta-kopurua">71</span>)</span><span class="chip chip--ok">Egina</span></li>
+      <li><span>Ikastetxearen baimena (froga formalik gabe)</span><span class="chip chip--todo">Dokumentatu gabe</span></li>
+      <li><span>Alternatiben azterketa, iturriekin</span><span class="chip chip--ok">Egina</span></li>
+      <li><span>Proba pilotua</span><span class="chip chip--todo">Egiteke</span></li>
+    </ul>
+    <p class="small">Inkestaren azken erantzuna <span data-emaitza-data>2026-12-03</span>koa da. Proposamena ez dago martxan. Beharrezko baimena badugu, baina oraindik ez dugu dokumentazio edo froga formalik.</p>
+  </aside>
+  </div>
+</section>
+
+<!-- ARAZOA -->
+<section class="sec" id="arazoa" aria-labelledby="arazoa-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Arazoa</span>
+    <h2 id="arazoa-t">Erabilgarri dagoen materiala alferrik geratzen ote da?</h2>
+    <p class="lead">Inkestan parte hartu duten ikasle askok etxean eskola-materiala dute erabili gabe. Beste ikasle batzuek material hori behar dezakete, baina hori oraindik ez dugu neurtu.</p>
+  </div>
+  <div class="callout" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5h.01"/></svg>
+    <div>Datuak <span data-emaitza-kopurua>71</span> inkesta-erantzunetakoak dira (<span data-emaitza-data>2026-12-03</span>). Inkestan parte hartu duten ikasleenak dira, eta ez dute zertan ikastetxe osoaren iritzia ordezkatu.</div>
+  </div>
+  <div class="two" style="margin-top:1.5rem">
+    <div class="card">
+      <h3>Zer dakigu</h3>
+      <p>Inkestatutako <span data-q1-bai>32</span> ikaslek (%<span data-q1-portz>45,1</span>) ia erabili gabeko eskola-materiala izan dute azken ikasturtean. <span data-q2-bai>38</span>k (%<span data-q2-portz>53,5</span>) egoera onean dagoen eta jada erabiltzen ez duten materiala dute orain.</p>
+      <p class="small mt-6"><a href="#emaitzak">Ikusi emaitza guztiak</a></p>
+    </div>
+    <div class="card">
+      <h3>Zer ez dakigun oraindik</h3>
+      <p>Inkestak ez du neurtu zenbat ikaslek behar duten materiala edo truke-sistema erabiliko luketen.</p>
+    </div>
+  </div>
+  <div class="two mt-1">
+    <div class="card alt">
+      <h3>Nor da gure publikoa?</h3>
+      <dl>
+        <div><dt>Adina eta maila</dt><dd>DBHko ikasleak. Inkesta DBHko ikasleei bidali zitzaien; ez ditugu erantzunak mailaren arabera bereizi.</dd></div>
+        <div><dt>Ohiturak</dt><dd>Inkestak ez du materiala lortzeko ohitura galdetu.</dd></div>
+        <div><dt>Material-eskaintza</dt><dd><span data-liburuak="kop">39</span> ikaslek liburuak aukeratu dituzte (%<span data-liburuak="pct">56,5</span>; galdera horri <span data-liburuak="oin">69</span> ikaslek erantzun diote, eta aukera bat baino gehiago hauta zitezkeen).</dd></div>
+        <div><dt>Eragozpenak</dt><dd>Inkestak ez du kezkei buruz galdetu.</dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Testuingurua: kanpoko iturri bat</h3>
+      <p>OCUren 2017ko artikuluak liburuak berrerabiltzeko hainbat aukera azaltzen ditu, besteak beste, familien elkarteek antolatutako trukeak. Informazio historikoa da; ez du gaur egungo preziorik edo gure ikastetxeko egoerarik frogatzen.</p>
+      <p class="small mt-6"><a href="https://www.ocu.org/consumo-familia/bebes/noticias/ahorra-intercambiando-libros-de-texto" target="_blank" rel="noopener noreferrer">Iturria: OCU, 2017-09-03</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSAMENA -->
+<section class="sec" id="proposamena" aria-labelledby="proposamena-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Proposamena</span>
+    <h2 id="proposamena-t">Eskola-materialari bigarren bira bat</h2>
+    <p class="lead">BigarrenBira ikastetxeko ikasleen arteko truke- eta mailegu-sistema sinple bat izango litzateke. Ikasleek erabiltzen ez duten materiala eskainiko lukete, eta behar duten ikasleek eskatu ahal izango lukete.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <img class="material-photo" src="irudiak/liburuak-natural.jpg" alt="Liburu erabilgarriak landarediaren gainean." width="1200" height="800" loading="lazy">
+      <h3>Liburuak</h3>
+      <p>Erabiltzen ez diren testu-liburuak eta irakurgaiak.</p>
+    </div>
+    <div class="card">
+      <img class="material-photo" src="irudiak/eskolako-materiala.jpg" alt="Kalkulagailua eta marrazketarako eskola-tresnak hondo berde argi batean." width="1400" height="933" loading="lazy">
+      <h3>Kalkulagailuak</h3>
+      <p>Behar den ikasleak erosi gabe erabil dezakeen kalkulagailua.</p>
+    </div>
+    <div class="card">
+      <img class="material-photo" src="irudiak/saskibaloia.jpg" alt="Saskibaloi-uztai baterantz doan baloi bat, zuhaitzen artean." width="1200" height="800" loading="lazy">
+      <h3>Kirol-materiala</h3>
+      <p>Gutxi erabiltzen den kirol-materiala, beste norbaitek erabil dezan.</p>
+    </div>
+  </div>
+  <div class="two mt-1">
+    <div class="card">
+      <h3>Proposatutako oinarriak</h3>
+      <ul class="list mt-75">
+        <li>Trukea edo mailegua, ez salmenta.</li>
+        <li>Ikastetxeko ikasleen artean bakarrik.</li>
+        <li>Arau argiak: materialaren egoera, mailegu-epea eta itzulketa.</li>
+        <li>Ahalik eta datu pertsonal gutxien.</li>
+      </ul>
+      <p class="small mt-9">Oinarri hauek ikastetxearekin adostu behar dira.</p>
+    </div>
+    <div class="card">
+      <h3>Gure bira berezia: Bira-etiketa</h3>
+      <p class="mt-5">Material bakoitzak etiketa txiki bat izango luke, zenbat aldiz erabili den eta zein egoeratan dagoen adierazteko. Horrela, materialaren erabilera eta egoera errazago jarrai daitezke.</p>
+      <p class="small mt-9">Ideia-proposamena da; inkestak ez zuen etiketa horri buruzko galderarik egin. <a href="#etiketak">Ikusi etiketa-aukerak</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNTZIONAMENDUA -->
+<section class="sec" id="funtzionamendua" aria-labelledby="funtzionamendua-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Pausoz pauso</span>
+    <h2 id="funtzionamendua-t">Nola funtzionatuko lukeen</h2>
+    <div class="callout" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5h.01"/></svg>
+      <div>Hau proposatutako prozesua da. Beharrezko baimena badugu, baina oraindik ez dugu dokumentazio edo froga formalik. Antolaketa eta arauak adostu behar dira.</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="Prozesuaren pausoak">
+      <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" aria-label="1. pausoa: Materiala eskaini"><span class="n">1</span><span class="t">Materiala eskaini</span></button>
+      <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" aria-label="2. pausoa: Egoera egiaztatu"><span class="n">2</span><span class="t">Egoera egiaztatu</span></button>
+      <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" aria-label="3. pausoa: Arauak adostu"><span class="n">3</span><span class="t">Arauak adostu</span></button>
+      <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" aria-label="4. pausoa: Entrega egin"><span class="n">4</span><span class="t">Entrega egin</span></button>
+      <button type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" aria-label="5. pausoa: Itzulketa edo trukea erregistratu"><span class="n">5</span><span class="t">Itzulketa edo trukea erregistratu</span></button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+      <h3>1. Materiala eskaini</h3>
+      <p>Ikasle batek erabiltzen ez duen materiala eskaintzen du (liburu bat, kalkulagailu bat edo kirol-materiala) eta adierazten du zer den eta zein mailatarako edo ikasgaitarako balio duen.</p>
+      <p>Proposamena da; ikastetxearekin adostu beharko litzateke.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <h3>2. Egoera egiaztatu</h3>
+      <p>Materialaren egoera egiaztatzen da: osorik dagoen, erabilgarria den eta ezer falta zaion. Egiaztapen sinple bat adostuko litzateke.</p>
+      <p>Ikastetxearekin adostu beharreko pausoa da.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <h3>3. Truke edo mailegu arauak adostu</h3>
+      <p>Alde biek adosten dute trukea edo mailegua den, zenbat denborarako den eta zer gertatzen den materiala hondatzen bada.</p>
+      <p>Ikastetxearekin adostu beharreko proposamena da.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+      <h3>4. Entrega egin</h3>
+      <p>Entrega ikastetxean egingo litzateke, ikastetxeak onartutako leku eta ordutegi batean.</p>
+      <p>Ikastetxearekin adostu beharreko proposamena da.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+      <h3>5. Itzulketa edo trukea erregistratu</h3>
+      <p>Materiala itzultzen denean edo trukea osatzen denean, erregistratu egiten da, materiala berriro eskuragarri dagoela jakiteko. Erregistroak ahalik eta datu pertsonal gutxi izan beharko lituzke.</p>
+      <p>Ikastetxearekin adostu beharreko pausoa da.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INKESTA -->
+<section class="sec" id="inkesta" aria-labelledby="inkesta-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Zure iritzia</span>
+    <h2 id="inkesta-t">Eman zure iritzia</h2>
+    <p class="lead">Ikasleen iritzia jasotzeko inkesta anonimoa egin dugu. Guztira <span data-emaitza-kopurua>71</span> erantzun jaso ditugu. Ez dugu izenik edo harremanetarako daturik eskatzen; erantzun indibidualak ez ditugu webgune honetan argitaratzen.</p>
+  </div>
+
+  <div class="survey-link">
+    <a class="btn btn--primary" href="https://forms.gle/RCTYEJAxTuw6spUi7" target="_blank" rel="noopener noreferrer">Inkesta ireki</a>
+    <span class="small">Inkesta Google Forms-en irekitzen da.</span>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <h3>Inkestaren galderak</h3>
+      <p class="small" style="margin:.4rem 0 1.1rem">Inkestan erabilitako lau galderak eta erantzun-aukerak.</p>
+      <ol class="qlist" id="galderak"></ol>
+      <div class="copy-row">
+        <button type="button" class="btn btn--ghost btn--small" id="kopiatu-inkesta">Kopiatu galderak</button>
+        <span class="status" id="egoera-inkesta" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAITZAK -->
+<section class="sec" id="emaitzak" aria-labelledby="emaitzak-t">
+  <div class="head">
+    <span class="chip chip--ok eyebrow"><span data-emaitza-data>2026-12-03</span> · <span data-emaitza-kopurua>71</span> erantzun</span>
+    <h2 id="emaitzak-t">Ikerketaren emaitzak</h2>
+    <p class="lead">Google Forms bidezko inkestaren emaitzak. Galdera guztiek ez dute erantzun kopuru bera: galdera bakoitzaren erantzun kopurua grafikoetan ikus daiteke. Datuak inkestan parte hartu duten ikasleenak dira; ez dute zertan ikastetxe osoaren iritzia ordezkatu. <span id="sinkronizazio-egoera" class="small" role="status" aria-live="polite">Azken egiaztapena: 2026-12-04.</span></p>
+  </div>
+  <div class="gr-kpi" id="emaitza-kpi"></div>
+  <div class="gr-grid" id="galdera-emaitzak"></div>
+  <div class="gr-sum" id="emaitza-txartelak"></div>
+</section>
+
+<!-- ALTERNATIBAK -->
+<section class="sec" id="alternatibak" aria-labelledby="alternatibak-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Alderaketa</span>
+    <h2 id="alternatibak-t">Zer alternatiba daude jada?</h2>
+    <p class="lead">Hiru aukera dauden-daudenak aztertu ditugu: Vinted, Wallapop eta AMPA edo ikastetxeko liburu-trukeak. Iturri bakoitza lotuta dago, 2026-11-24an kontsultatua.</p>
+    <div class="callout" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5h.01"/></svg>
+      <div>Ez dakigu ikastetxean horrelakorik dagoen. Inkestak materialik erabiltzen ez den eta zer material aukeratuko luketen aztertu du; ez du alternatiben arteko lehentasunik neurtu.</div>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card alt">
+      <h3>Vinted</h3>
+      <dl>
+        <div><dt>Kostua</dt><dd>Vintedeko salerosketetan erosleak plataforma-tasa eta bidalketa-kostua izan ditzake; zenbatekoa eskaeraren arabera aldatzen da.</dd></div>
+        <div><dt>Eskuragarritasuna</dt><dd>Bigarren eskuko salerosketa-plataforma orokorra da; ez dago gure ikastetxeko material-trukerako diseinatuta.</dd></div>
+        <div><dt>Konfiantza eta erraztasuna</dt><dd>Inkestak ez du plataforma horri buruzko ikasleen esperientzia neurtu.</dd></div>
+        <div><dt>Iturria</dt><dd><a href="https://www.vinted.es/help/342-tarifa-de-proteccion-al-comprador-en-vinted" target="_blank" rel="noopener noreferrer">Vinted: eroslearen tasa</a></dd></div>
+      </dl>
+    </article>
+    <article class="card alt">
+      <h3>Wallapop</h3>
+      <dl>
+        <div><dt>Kostua</dt><dd>Wallapopek norbanakoen arteko salerosketa eta bidalketa-aukera eskaintzen ditu; kostua aukeratutako bidalketa-zerbitzuaren araberakoa da.</dd></div>
+        <div><dt>Eskuragarritasuna</dt><dd>Bigarren eskuko salerosketa-plataforma orokorra da; ez da ikastetxeko truke-sistema bat.</dd></div>
+        <div><dt>Konfiantza eta erraztasuna</dt><dd>Inkestak ez du ikasleen plataforma-esperientzia neurtu.</dd></div>
+        <div><dt>Iturria</dt><dd><a href="https://es.wallapop.com/envios-wallapop" target="_blank" rel="noopener noreferrer">es.wallapop.com/envios-wallapop</a></dd></div>
+      </dl>
+    </article>
+    <article class="card alt">
+      <h3>AMPA edo ikastetxeko liburu-trukea</h3>
+      <dl>
+        <div><dt>Nola funtzionatzen duen</dt><dd>OCUren arabera (2017), AMPAk liburuak bildu eta eskatzen duten familiei bana diezazkieke, ikastetxeak onartzen badu.</dd></div>
+        <div><dt>Kostua</dt><dd>OCUk 2017an aipatu zuen 148 euroko urteko kuota. Datu historikoa da, ez egungo prezioa; ez dugu gaurko tarifa egiaztatu.</dd></div>
+        <div><dt>Gure ikastetxean</dt><dd>Ez dakigu gure ikastetxean antzeko truke-sistemarik dagoen; galdetu beharreko puntua da.</dd></div>
+        <div><dt>Iturria</dt><dd><a href="https://www.ocu.org/consumo-familia/bebes/noticias/ahorra-intercambiando-libros-de-texto" target="_blank" rel="noopener noreferrer">OCU, 2017-09-03</a></dd></div>
+      </dl>
+    </article>
+    <article class="card alt alt--ours">
+      <h3>BigarrenBira <span class="chip chip--hip" style="margin-left:.3rem">Gure proposamena</span></h3>
+      <dl>
+        <div><dt>Zer du desberdina</dt><dd>Ikastetxeko ikasleen artean, eskola-materialerako (liburuak, kalkulagailuak, kirol-materiala) eta Bira-etiketarekin.</dd></div>
+        <div><dt>Kostua</dt><dd>Ikus <a href="#kostuak">kostuen atala</a>.</dd></div>
+        <div><dt>Zergatik den hobea</dt><dd>Inkestak material erabilgarria badagoela eta liburuak direla aukera ohikoena erakutsi du. Ez du frogatzen proposamen hau beste aukerak baino hobea denik.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- KOSTUAK -->
+<section class="sec" id="kostuak" aria-labelledby="kostuak-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Baliabideak</span>
+    <h2 id="kostuak-t">Baliabideak, kostuak eta ekintza-plana</h2>
+    <p class="lead">Aurrekontua behin-behinekoa da eta proba pilotu txiki baterako egin dugu. Lehen aukera da ikastetxean edo etxean dauden materialak berrerabiltzea; ezer erosi aurretik, kopuruak eta beharrak ikastetxearekin baieztatu behar dira.</p>
+  </div>
+  <div class="rows rows--kostu" id="kostu-taula" role="table" aria-label="Kostuen taula">
+    <div class="row row--goiburua" role="row"><span role="columnheader">Kontzeptua</span><span role="columnheader">Hornitzailea, kantitatea eta egiaztapena</span><span role="columnheader">Prezioa</span></div><div class="row" role="row"><div class="k-izena" role="cell"><strong>Kaxa gardenak (IKEA SAMLA, 22 l, tapa)</strong><span class="small">Materiala jasotzeko eta gordetzeko.</span></div><div class="k-xehe" role="cell"><span><b>Kantitatea:</b> 2 unitate</span><span><b>Hornitzailea:</b> <a href="https://www.ikea.com/es/en/p/samla-box-with-lid-transparent-s69440822/" target="_blank" rel="noopener noreferrer">IKEA Espainia</a></span><span><b>Egiaztapen-data:</b> 2026-12-01</span><span><b>BEZa eta bidalketa:</b> egiaztatu gabe</span></div><div class="k-prezioa" role="cell"><span class="k-etik">Prezioa</span><span><small>2 × 6,99 €</small><strong>13,98 €</strong></span></div></div><div class="row" role="row"><div class="k-izena" role="cell"><strong>Errotuladore iraunkorrak (Staedtler Lumocolor 350)</strong><span class="small">Etiketak idazteko.</span></div><div class="k-xehe" role="cell"><span><b>Kantitatea:</b> 1 pakete (6 unitate)</span><span><b>Hornitzailea:</b> <a href="https://www.pccomponentes.com/rotulador-permanente-staedtler-lumocolor-350-pack-6-unidades-punta-biselada" target="_blank" rel="noopener noreferrer">PcComponentes</a></span><span><b>Egiaztapen-data:</b> 2026-12-01</span><span><b>BEZa eta bidalketa:</b> egiaztatu gabe</span></div><div class="k-prezioa" role="cell"><span class="k-etik">Prezioa</span><span><strong>14,61 €</strong></span></div></div><div class="row" role="row"><div class="k-izena" role="cell"><strong>Kraft kartoizko etiketa zintzilikagarriak</strong><span class="small">Materialei zintzilikatzeko eta egoera idazteko.</span></div><div class="k-xehe" role="cell"><span><b>Kantitatea:</b> 100 unitate</span><span><b>Hornitzailea:</b> <a href="https://dorgeenvoltorios.com/categoria-producto/etiquetas/etiquetas-colgantes/" target="_blank" rel="noopener noreferrer">Dorge Envoltorios</a></span><span><b>Egiaztapen-data:</b> 2026-12-01</span><span><b>BEZa eta bidalketa:</b> egiaztatu gabe</span></div><div class="k-prezioa" role="cell"><span class="k-etik">Prezioa</span><span><strong>6,75 €</strong></span></div></div><div class="row" role="row"><div class="k-izena" role="cell"><strong>Webgunea eta Google Forms</strong><span class="small">Doako tresnak; ez dago erosketarik.</span></div><div class="k-xehe" role="cell"><span><b>Kantitatea:</b> Doako tresnak</span></div><div class="k-prezioa" role="cell"><span class="k-etik">Prezioa</span><span><strong>0,00 €</strong></span></div></div><div class="row row--total" role="row"><div class="k-izena" role="cell"><strong>Guztizko partziala</strong><span class="small">BEZa eta bidalketa gabe (egiaztatu gabe)</span></div><div role="cell"></div><div class="k-prezioa" role="cell"><span class="k-etik">Guztira</span><strong><span data-kostu-guztira="">35,34</span> €</strong></div></div>
+  </div>
+  <p class="small mt-75" id="kostu-guztira"><strong>Guztizko partziala: <span data-kostu-guztira="">35,34</span> €</strong>. BEZa eta bidalketa-gastuak ez daude egiaztatuta, eta etiketen 6,75 €-ak ez dira azken fakturaren prezio bermatua. Ikastetxean kaxak edo errotuladorea badaude, gastua txikiagoa izan daiteke. Prezioak erreferentziakoak dira, eta erosi aurretik berriro egiaztatu behar dira.</p>
+    <div class="etik-sec" id="etiketak" aria-labelledby="etiketak-t">
+    <span class="chip chip--hip eyebrow">Kostuak</span>
+    <h3 id="etiketak-t">Etiketak</h3>
+    <p class="lead mt-5">Bira-etiketa materialei jartzeko lau etiketa mota aztertu ditugu. Kraft kartoizkoak sartu ditugu aurrekontuan; gainerakoak alderatzeko dira.</p>
+    <figure class="etik-irudia">
+      <picture>
+        <source srcset="irudiak/etiketak-berrerabilgarriak.webp" type="image/webp">
+        <img src="irudiak/etiketak-berrerabilgarriak.jpg" alt="Liburu-pila, kutxa, poltsa eta zorro baten gainean itsatsitako etiketak, «Berrerabili», «Erabiltzen», «Maileguan» eta «Konpontzeko» testuekin." width="1280" height="853" loading="lazy">
+      </picture>
+      <figcaption>Adibide bisuala, IA bidez sortutako irudia. Ez dira erositako etiketak.</figcaption>
+    </figure>
+    <div class="etik-grid"><article class="card etik-txartela"><div class="etik-argazkia"><img src="irudiak/etiketa-paperezkoa.webp" alt="Paperezko etiketa krema kolorekoa, soka naturalarekin lotuta, egurrezko gainazal baten gainean." width="800" height="600"></div><div class="etik-gorputza"><span class="chip chip--hip">Aurrekontutik kanpo</span><h4>Paperezko etiketak</h4><div class="alt"><dl><div><dt>Erabilera</dt><dd>Kutxak, karpetak eta material-sortak aldi baterako markatzeko.</dd></div><div><dt>Ezaugarriak</dt><dd>Arinak dira. Hezetasunarekin hondatu daitezke.</dd></div><div><dt>Kostua</dt><dd>Prezioa egiaztatu gabe.</dd></div></dl></div></div></article><article class="card etik-txartela"><div class="etik-argazkia"><img src="irudiak/etiketa-kraft.webp" alt="Kraft kartoizko bi etiketa, soka naturalarekin lotuta, kolore neutroko gainazal baten gainean." width="800" height="600"></div><div class="etik-gorputza"><span class="chip chip--ok">Aurrekontuan sartuta</span><h4>Kraft kartoizko etiketak</h4><div class="alt"><dl><div><dt>Erabilera</dt><dd>Poltsei, liburu-sortei eta kaxei zintzilikatzeko; errotuladorez idatz daiteke.</dd></div><div><dt>Ezaugarriak</dt><dd>Zintzilikatzeko etiketak dira. Soka barne dagoen ala ez, hornitzailearen fitxan begiratu behar da.</dd></div><div><dt>Kostua</dt><dd>100 unitate: 6,75 €. Hornitzaileak argitaratutako prezioa; BEZa eta bidalketa egiaztatu gabe.</dd></div></dl></div></div></article><article class="card etik-txartela"><div class="etik-argazkia"><img src="irudiak/etiketa-itsasgarria.webp" alt="Etiketa itsasgarri hutsa liburu baten azalean jarrita, argi naturalarekin." width="800" height="600"></div><div class="etik-gorputza"><span class="chip chip--hip">Aurrekontutik kanpo</span><h4>Etiketa itsasgarriak</h4><div class="alt"><dl><div><dt>Erabilera</dt><dd>Azal leunetan (liburuak, kutxak) mezu finkoa jartzeko.</dd></div><div><dt>Ezaugarriak</dt><dd>Itsasgarri iraunkorrak kentzean arrastoa utz dezake. Materiala trukatzeko, kengarriak hobeak dira.</dd></div><div><dt>Kostua</dt><dd><a href="https://www.packnpaper.com/producto/caja-de-100-hojas-de-etiquetas-adhesivas-a4-20/" target="_blank" rel="noopener noreferrer">Packnpaper</a>: 100 A4 orri (2.400 etiketa), 16,80 €. Hornitzailearen datua, egiaztatu gabe.</dd></div></dl></div></div></article><article class="card etik-txartela"><div class="etik-argazkia"><img src="irudiak/etiketa-ehunezkoa.webp" alt="Ehunezko etiketa zuria, josita, poltsa berde ilun baten gainean." width="800" height="600"></div><div class="etik-gorputza"><span class="chip chip--hip">Aurrekontutik kanpo</span><h4>Ehunezko etiketak</h4><div class="alt"><dl><div><dt>Erabilera</dt><dd>Poltsetan eta motxiletan, josita edo ehunari lotuta.</dd></div><div><dt>Ezaugarriak</dt><dd>Ehunean iraunkorrak izan ohi dira. Ez dugu produktu zehatzik aztertu.</dd></div><div><dt>Kostua</dt><dd>Prezioa egiaztatu gabe.</dd></div></dl></div></div></article></div>
+    <div class="small etik-legenda">
+      <p><strong>Prezioen egoera:</strong> IKEA eta PcComponentes prezioak 2026-12-01ean egiaztatu ziren.</p>
+      <p>Kraft etiketen eta Packnpaper-en prezioak hornitzaileek argitaratutako erreferentziak dira, egiaztatu gabe; BEZa eta bidalketa ez daude zehaztuta. Paperezko eta ehunezko etiketen kostua ez dago egiaztatuta.</p>
+    </div>
+  </div>
+  <div class="two" style="margin-top:1.25rem">
+    <div class="card">
+      <h3>Ekintza-plana (proposamena)</h3>
+      <ul class="list mt-75">
+        <li><strong>Lehen urratsa:</strong> inkestaren emaitzak eta alternatibak aztertu.</li>
+        <li><strong>Bigarren urratsa:</strong> truke-arauak eta arduradunak ikastetxearekin adostu.</li>
+        <li><strong>Hirugarren urratsa:</strong> behar diren baliabideak zehaztu eta proba txiki bat prestatu.</li>
+        <li><strong>Laugarren urratsa:</strong> proba pilotua egin eta emaitzak neurtu.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ardurak eta finantzaketa</h3>
+      <ul class="list mt-75">
+        <li><strong>Proiektu-taldea:</strong> materiala zerrendatu, egoera begiratu eta trukeak erregistratu.</li>
+        <li><strong>Irakasle arduraduna:</strong> proba pilotua gainbegiratu eta zalantzak ikastetxearekin argitu.</li>
+        <li><strong>Ikastetxea:</strong> bilketa- eta biltegiratze-lekua eta arauak adostu.</li>
+      </ul>
+      <p class="mt-75">Lehenik, lehendik dauden materialak berrerabiltzea proposatzen dugu. Ardurak proposamenak dira, eta taldearekin zein ikastetxearekin adostu behar dira. Erosketa beharrezkoa bada, ikastetxeari gutxienez <span data-kostu-guztira>35,34</span> €-ko aurrekontu orientagarria aurkeztu (BEZa eta bidalketa egiaztatu gabe) eta baimena eskatu; ez erosi aurretik.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ONURAK ETA MUGAK -->
+<section class="sec" id="onurak" aria-labelledby="onurak-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Proposamena</span>
+    <h2 id="onurak-t">Onurak eta mugak</h2>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Onurak</h3>
+      <ul class="list mt-75">
+        <li>Berrerabilpenak hondakinak murrizten lagun dezake.</li>
+        <li>Erabiltzen ez den materialari beste erabilera bat eman diezaioke.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Mugak</h3>
+      <ul class="list mt-75">
+        <li>Antolaketa: norbaitek kudeatu beharko luke.</li>
+        <li>Materialaren egoera: egiaztatu beharko litzateke.</li>
+        <li>Parte-hartzea: ikasleek erabili beharko lukete, eta hori oraindik ez dakigu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PILOTUA -->
+<section class="sec" id="pilotua" aria-labelledby="pilotua-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Proposamena</span>
+    <h2 id="pilotua-t">Proba pilotua</h2>
+    <p class="lead">Beharrezko baimena badugu, baina oraindik ez dugu dokumentazio edo froga formalik. Hurrengo pausoa arauak eta arduradunak adostea da; ondoren, aste bateko edo biko proba pilotua egin daiteke.</p>
+  </div>
+  <div class="grid">
+    <div class="card phase"><span class="chip chip--state">Aurretik</span><h3>Antolaketa eta arduradunak</h3><p>Arduradunak eta gainerako xehetasunak adostu behar dira.</p></div>
+    <div class="card phase"><span class="chip chip--state">1. astea</span><h3>Materiala bildu</h3><p>Material kopuru txiki bat bildu eta zerrenda sinple bat egin.</p></div>
+    <div class="card phase"><span class="chip chip--state">2. astea</span><h3>Trukeak eta maileguak</h3><p>Trukeak eta maileguak egin eta itzulketak erregistratu.</p></div>
+    <div class="card phase"><span class="chip chip--state">Ondoren</span><h3>Balorazioa</h3><p>Ikasleen iritzia bildu eta sistema hobetu.</p></div>
+  </div>
+  <div class="two mt-1">
+    <div class="card">
+      <h3>Zer neurtuko genuke</h3>
+      <ul class="list mt-75">
+        <li>Jasotako materialen kopurua.</li>
+        <li>Berrerabilitako materialen kopurua.</li>
+        <li>Parte-hartzaileen kopurua.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pilotuaren emaitzak</h3>
+      <p>Pilotua oraindik egin ez denez, ez dago emaitzarik.</p>
+    </div>
+  </div>
+  <div class="card mt-1">
+    <h3>Inkestak eragindako proposamen-aldaketa</h3>
+    <p>Inkestan liburuak izan dira aukerarik ohikoena (<span data-liburuak="kop">39</span> ikasle, <span data-liburuak="oin">69</span> erantzunetatik; %<span data-liburuak="pct">56,5</span>). Horregatik, proposamenean aldaketa hau egin dugu: proba pilotua liburuekin bakarrik hasiko genuke, eta ondoren kalkulagailuetara eta kirol-materialera zabalduko genuke. Pilotua oraindik ez da egin.</p>
+  </div>
+</section>
+
+<!-- GALDERA OHIKOAK -->
+<section class="sec" id="faq" aria-labelledby="faq-t">
+  <div class="head">
+    <span class="chip chip--hip eyebrow">Galdera ohikoenak</span>
+    <h2 id="faq-t">Galdera ohikoak</h2>
+  </div>
+  <div class="faq">
+    <details><summary>Zer da BigarrenBira?</summary><p>Ikasgelako «IA vs IA» proiektu bat da. Ikastetxeko ikasleek erabiltzen ez duten materiala trukatzeko edo mailegatzeko sistema baten ideia aztertzen ari gara.</p></details>
+    <details><summary>Martxan dago? Ikastetxeak onartu du?</summary><p>Oraindik ez dago martxan. Beharrezko baimena badugu, baina oraindik ez dugu dokumentazio edo froga formalik. Hurrengo pausoa antolaketa, arduradunak eta arauak zehaztea da.</p></details>
+    <details><summary>Dirua ordaindu behar da?</summary><p>Proposamena trukea eta mailegua da, ez salmenta. Erosketa guztiz beharrezkoa bada, guztizko partziala <span data-kostu-guztira>35,34</span> € da (BEZa eta bidalketa egiaztatu gabe), eta ikastetxean dagoen materiala berrerabiliz txikiagoa izan daiteke (ikus <a href="#kostuak">kostuen atala</a>).</p></details>
+    <details><summary>Zer datu biltzen dituzue?</summary><p>Inkesta anonimoa da. Ez dugu izenik, telefono-zenbakirik, helbiderik, e-posta helbiderik edo argazkirik eskatzen, eta ez ditugu erantzun indibidualak argitaratzen.</p></details>
+    <details><summary>Nork kudeatuko luke sistema?</summary><p>Ez dago erabakita; ikastetxearekin adostu beharko litzateke.</p></details>
+    <details><summary>Zer gertatzen da materiala hondatzen bada?</summary><p>Arau hori aurrez adostu beharko litzateke; oraindik ez da zehaztu.</p></details>
+    <details><summary>Nola parte hartu dezaket?</summary><p>Inkestari erantzun nahi badiozu, <a href="#inkesta">ireki formularioa hemen</a>.</p></details>
+  </div>
+</section>
+
+<!-- IA ERABILERA ETA ITURRIAK (xehetasunak ia-erabilera.html orrian) -->
+<section class="sec" id="ia-egunkaria" aria-labelledby="ia-egunkaria-t">
+  <div class="head">
+    <span class="chip chip--todo eyebrow">Frogak osatzeko</span>
+    <h2 id="ia-egunkaria-t">Iturriak eta IAren erabilera</h2>
+    <p class="lead">Zer egin duen IAk eta zer egin dugun gure taldeak, gardentasunez. Prompt-egunkari osoa orri berezi batean dago; hemen laburpena eta iturriak daude.</p>
+    <p class="mt-1"><a class="btn btn--primary" href="ia-erabilera.html">Ikusi IAren erabileraren egunkaria (15 sarrera)</a></p>
+  </div>
+  <div class="card mt-1">
+    <h3>Zer egin du IAk eta zer egin dugu guk</h3>
+    <p>Claude eta Codex erabili ditugu webgunearen egitura, euskarazko testuak, inkesta-galderen zirriborroa eta kodea sortzeko edo berrikusteko. Taldeak proiektuaren ideia, inkestaren banaketa eta emaitzen egiaztapena egin ditu. Proiektuaren erabakiak, adibidez liburuekin hasteko proposamena, taldeak berretsi behar ditu. Inkesta amaierako baliozkotze osoa ez dela kontuan hartzen dugu: erantzun berriak jaso daitezke, eta jasotzen ditugunean datuak eguneratuko ditugu.</p>
+  </div>
+  <div class="card mt-1">
+    <h3>Iturriak</h3>
+    <ul class="list mt-75">
+      <li>Inkesta propioa, Google Forms, azken datuak 2026-12-03koak (n = 71).</li>
+      <li>Etiketen prezioa: <a href="https://dorgeenvoltorios.com/categoria-producto/etiquetas/etiquetas-colgantes/" target="_blank" rel="noopener noreferrer">Dorge Envoltorios: etiketa zintzilikagarriak</a> (hornitzailearen webgunean argitaratutako prezioa; BEZa eta bidalketa egiaztatu gabe). Konparaziorako: <a href="https://www.packnpaper.com/producto/caja-de-100-hojas-de-etiquetas-adhesivas-a4-20/" target="_blank" rel="noopener noreferrer">Packnpaper</a>.</li>
+      <li>Prezioak, 2026-12-01ean: <a href="https://www.ikea.com/es/en/p/samla-box-with-lid-transparent-s69440822/" target="_blank" rel="noopener noreferrer">IKEA Espainia: SAMLA kaxa</a> eta <a href="https://www.pccomponentes.com/rotulador-permanente-staedtler-lumocolor-350-pack-6-unidades-punta-biselada" target="_blank" rel="noopener noreferrer">PcComponentes: Staedtler Lumocolor 350</a>.</li>
+      <li><a href="https://www.ocu.org/consumo-familia/bebes/noticias/ahorra-intercambiando-libros-de-texto" target="_blank" rel="noopener noreferrer">OCU, 2017-09-03</a></li>
+      <li><a href="https://www.vinted.es/help/342-tarifa-de-proteccion-al-comprador-en-vinted" target="_blank" rel="noopener noreferrer">Vinted: eroslearen tasa</a> eta <a href="https://es.wallapop.com/envios-wallapop" target="_blank" rel="noopener noreferrer">Wallapop: bidalketak</a>. Prezioak plataformetan berrikusi behar dira.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRIBATUTASUNA ETA HARREMANA -->
+<section class="sec" id="harremana" aria-labelledby="harremana-t">
+  <div class="head">
+    <h2 id="harremana-t">Pribatutasuna eta harremana</h2>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Pribatutasun-oharra</h3>
+      <p>Inkesta anonimoa da. Ez dugu izen-abizenik edo harremanetarako daturik eskatzen, eta ez dugu ikasleen erantzun indibidualik argitaratzen. Webgune honetan ez da taldekideen izenik agertzen.</p>
+    </div>
+    <div class="card">
+      <h3>Proiektuari buruzko galderak</h3>
+      <p>Galdetu irakasle arduradunari edo proiektuko taldeari ikastetxean.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><strong>BigarrenBira</strong> · «IA vs IA» ikasgela-proiektua · Andoain</p>
+  <p class="small">Inkestaren azken datu egiaztatuak <span data-emaitza-data>2026-12-03</span>ekoak dira (n = <span data-emaitza-kopurua>71</span>). Gainerakoa proposamena da, eta ez dago martxan.</p>
+  <details class="image-credits">
+    <summary>Irudien iturriak eta baimenak</summary>
+    <ul class="small">
+      <li>Liburuak: <a href="https://www.pexels.com/photo/stack-of-books-on-green-grass-4218709/" target="_blank" rel="noopener noreferrer">Kaboompics-en argazkia, Pexels</a> · doako erabilera Pexels-en lizentziaren arabera.</li>
+      <li>Kalkulagailua eta eskola-tresnak: <a href="https://www.pexels.com/photo/variety-of-school-supplies-on-green-background-8099597/" target="_blank" rel="noopener noreferrer">DS stories-en argazkia, Pexels</a> · doako erabilera Pexels-en lizentziaren arabera.</li>
+      <li>Saskibaloia: <a href="https://www.pexels.com/photo/photo-of-ball-near-basketball-hoop-2529342/" target="_blank" rel="noopener noreferrer">Wayne Howell-en argazkia, Pexels</a> · doako erabilera Pexels-en lizentziaren arabera.</li>
+      <li>Etiketen irudi nagusia eta lau etiketa-moten irudiak: IA bidez sortutako adibide bisualak; ez dira benetako produktuen argazkiak.</li>
+      <li><a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels-en lizentzia</a></li>
+    </ul>
+  </details>
+  <p class="small"><a href="#hasiera">Hasierara itzuli</a></p>
+</footer>
+
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------- Menua ---------- */
+(function () {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+/* ---------- Pausoak (tab-ak) ---------- */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  function aukeratu(i, fokua) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (fokua) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { aukeratu(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); aukeratu(j, true); }
+    });
+  });
+})();
+
+/* ---------- Inkesta-galderak (iturri bakarra: GALDERAK zerrenda) ---------- */
+var EZ_ERANTZUN = 'Ez dut erantzun nahi';
+var GALDERAK = [
+  { g: 'Azken ikasturtean, izan duzu ia erabili gabeko eskola-materialik?', a: ['Bai', 'Ez', 'Ez dakit', EZ_ERANTZUN] },
+  { g: 'Orain, egoera onean dagoen eta jada erabiltzen ez duzun materialik baduzu?', a: ['Bai', 'Ez', 'Ez dakit'] },
+  { g: 'Azken ikasturtean, erosi behar izan duzu beste norbaitek maileguan edo trukean utz zezakeen materialik?', a: ['Bai', 'Ez', 'Ez dakit', EZ_ERANTZUN] },
+  { g: 'Zein material trukatuko edo mailegatuko zenuke? (Aukera bat baino gehiago hauta dezakezu.)', a: ['Liburuak', 'Kalkulagailua', 'Kirol-materiala', 'Bestelakoa', 'Bat ere ez'] },
+  { g: 'Erabiliko zenuke ikastetxean truke- edo mailegu-sistema bat?', a: ['Bai', 'Agian', 'Ez', 'Ez dakit'] },
+  { g: 'Zer litzateke garrantzitsuena zuretzat? (Aukeratu gehienez bi.)', a: ['Doakotasuna', 'Materialaren egoera', 'Erraztasuna', 'Konfiantza', 'Bestelakoa'] },
+  { g: 'Zer iruditzen zaizu materialak etiketa bat izatea, zenbat ikaslek erabili duen eta zer egoeratan dagoen adierazten duena?', a: ['Oso ondo', 'Ondo', 'Berdin zait', 'Ez zait gustatzen'] },
+  { g: 'Zer kezka edo baldintza izango zenituzke?', testu: 'Testu librea, aukerakoa. Ez idatzi izenik edo datu pertsonalik.' },
+  { g: 'Zein da zure iradokizuna?', testu: 'Testu librea, aukerakoa. Ez idatzi izenik edo datu pertsonalik.' }
+];
+function sortuZerrenda(id, elementuak, egilea) {
+  var ol = document.getElementById(id);
+  if (!ol) return;
+  elementuak.forEach(function (el, i) {
+    var li = document.createElement('li');
+    egilea(li, el, i);
+    ol.appendChild(li);
+  });
+}
+
+sortuZerrenda('galderak', GALDERAK, function (li, el) {
+  var wrap = document.createElement('div');
+  var t = document.createElement('span');
+  t.className = 'qt';
+  t.textContent = el.g;
+  wrap.appendChild(t);
+  if (el.a) {
+    var ul = document.createElement('ul');
+    ul.className = 'opts';
+    el.a.forEach(function (o) {
+      var oi = document.createElement('li');
+      oi.textContent = o;
+      ul.appendChild(oi);
+    });
+    wrap.appendChild(ul);
+  } else {
+    var p = document.createElement('p');
+    p.className = 'opt-note';
+    p.textContent = el.testu;
+    wrap.appendChild(p);
+  }
+  li.appendChild(wrap);
+});
+
+function inkestaTestua() {
+  var lerroak = ['BigarrenBira inkesta (anonimoa)', 'Galdera guztiak aukerakoak dira: erantzun nahi ez baduzu, utzi hutsik.', ''];
+  GALDERAK.forEach(function (el, i) {
+    lerroak.push((i + 1) + '. ' + el.g);
+    if (el.a) el.a.forEach(function (o) { lerroak.push('   - ' + o); });
+    else lerroak.push('   (' + el.testu + ')');
+  });
+  return lerroak.join('\n');
+}
+function kopiatu(testua, egoeraId) {
+  var egoera = document.getElementById(egoeraId);
+  function ados() { egoera.textContent = 'Kopiatuta.'; }
+  function ezin() { egoera.textContent = 'Ezin izan da kopiatu. Hautatu testua eskuz.'; }
+  function ordezkoa() {
+    var ta = document.createElement('textarea');
+    ta.value = testua;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) ados(); else ezin();
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(testua).then(ados, ordezkoa);
+    } else {
+      ordezkoa();
+    }
+  } catch (e) {
+    ordezkoa();
+  }
+}
+var kInk = document.getElementById('kopiatu-inkesta');
+if (kInk) kInk.addEventListener('click', function () { kopiatu(inkestaTestua(), 'egoera-inkesta'); });
+
+/* ---------- Emaitzak ----------
+   Datu berriak jaso ondoren, aldatu EMAITZAK objektua soilik.
+   Galdera bakoitzean: aukerak = [['Aukera', kopurua], ...] edo null (oraindik gehitu gabe).
+   Ehunekoak erantzun kopuru osotik kalkulatzen dira. */
+var EMAITZAK = {
+  data: '2026-12-03',    // kalkulu-orriko azken erantzunaren data
+  erantzunak: 71,
+  ondorioak: 'Inkestatutako 71 ikasletatik 32k (%45,1) ia erabili gabeko eskola-materiala izan dute azken ikasturtean, eta 38k (%53,5) egoera onean dagoen eta jada erabiltzen ez duten materiala dute orain. 22 ikaslek (%31,0) beste norbaitek maileguan edo trukean utz zezakeen materiala erosi behar izan dute. Datu horiek ez dute frogatzen truke-sistema bat erabiliko luketenik; hori oraindik ez dugu neurtu.',
+  aldaketak: [],         // [{ aurretik: '...', aurkikuntza: '...', aldaketa: '...' }]
+  /* oinarria: ehunekoak zein kopururen gainean kalkulatu (lehenetsia: erantzunak).
+     anitza: true bada, erantzun bakoitzak aukera bat baino gehiago izan ditzake eta baturak ez du zertan bat etorri. */
+  galderak: [
+    { zenbakia: 1, galdera: 'Azken ikasturtean, izan duzu ia erabili gabeko eskola-materialik?', aukerak: [['Bai', 32], ['Ez', 15], ['Ez dakit', 20], ['Ez dut erantzun nahi', 4]] },
+    { zenbakia: 2, galdera: 'Orain, egoera onean dagoen eta jada erabiltzen ez duzun materialik baduzu?', aukerak: [['Bai', 38], ['Ez', 17], ['Ez dakit', 16]] },
+    { zenbakia: 3, galdera: 'Azken ikasturtean, erosi behar izan duzu beste norbaitek maileguan edo trukean utz zezakeen materialik?', aukerak: [['Bai', 22], ['Ez', 28], ['Ez dakit', 20], ['Erantzun gabe', 1]] },
+    { zenbakia: 4, galdera: 'Zein material trukatuko edo mailegatuko zenuke? (aukera bat baino gehiago)', anitza: true, oinarria: 69, aukerak: [['Liburuak', 39], ['Kalkulagailuak', 19], ['Kirol-materiala', 12], ['Bestelakoa', 34], ['Bat ere ez', 14]] }
+  ]
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function ph(testua) { return '<span class="ph">[' + testua + ']</span>'; }
+function osoa(v) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= 0; }
+function testua(v) { return typeof v === 'string' && v.trim().length > 0; }
+function ehuneko(k, n) { return (Math.round(1000 * k / n) / 10).toFixed(1).replace('.', ','); }
+
+function rola(izena) { return izena === 'Bai' ? 'yes' : izena === 'Ez' ? 'no' : izena === 'Ez dakit' ? 'dk' : 'na'; }
+function zenbaki(p) { return String(p).replace(',', '.'); }
+
+function galderaBloke(g, n) {
+  var oin = osoa(g.oinarria) && g.oinarria > 0 ? g.oinarria : n;
+  var zenb = '<span class="gr-num" aria-hidden="true">' + g.zenbakia + '</span>';
+  if (!Array.isArray(g.aukerak) || !g.aukerak.length) {
+    return '<article class="card gr-card"><header class="gr-head">' + zenb + '<h3>' + g.zenbakia + '. galdera</h3></header><p class="small" style="margin-top:.5rem">Emaitza hauek oraindik gehitu gabe daude.</p></article>';
+  }
+  var batura = g.aukerak.reduce(function (t, a) { return t + a[1]; }, 0);
+  var azalpena = 'Testu bidezko azalpena: ' + g.aukerak.map(function (a) { return esc(a[0]) + ': ' + a[1] + ' erantzun (%' + ehuneko(a[1], oin) + ')'; }).join('; ') + '. ' + (g.anitza ? 'Galdera honi ' + oin + ' ikaslek erantzun diote; aukera bat baino gehiago hauta zitezkeen, beraz ehunekoen baturak ez du 100 izan beharrik.' : 'Guztira, ' + n + ' erantzun.');
+  var abisua = !g.anitza && batura !== n ? '<p class="warn" role="alert">Kontuz: erantzunen batura (' + batura + ') ez dator bat erantzun kopuru osoarekin (' + n + '). Egiaztatu datuak.</p>' : '';
+  var goiburua = '<header class="gr-head">' + zenb + '<h3><span class="gr-sr">' + g.zenbakia + '. galdera: </span>' + (testua(g.galdera) ? esc(g.galdera) : g.zenbakia + '. galdera') + '</h3><span class="gr-n">' + oin + ' erantzun</span></header>';
+  var grafikoa;
+  if (g.anitza) {
+    var ord = g.aukerak.slice().sort(function (a, b) { return b[1] - a[1]; });
+    grafikoa = '<div class="gr-rank" role="list">' + ord.map(function (a, i) {
+      var p = ehuneko(a[1], oin), r = a[0] === 'Bat ere ez' ? 'na' : (i === 0 ? 'yes' : 'no');
+      return '<div class="gr-rrow" role="listitem"><span class="gr-rlabel">' + esc(a[0]) + '</span><span class="gr-rtrack" aria-hidden="true"><span class="gr-fill gr-c-' + r + '" style="--w:' + zenbaki(p) + '"></span></span><span class="gr-rval"><b>' + a[1] + '</b> · %' + p + '</span></div>';
+    }).join('') + '</div>';
+  } else {
+    var segmentuak = g.aukerak.filter(function (a) { return a[1] > 0; }).map(function (a) {
+      var p = ehuneko(a[1], oin);
+      return '<span class="gr-seg gr-c-' + rola(a[0]) + '" style="--w:' + zenbaki(p) + '">' + (parseFloat(zenbaki(p)) >= 12 ? '%' + p : '') + '</span>';
+    }).join('');
+    var legenda = g.aukerak.map(function (a) {
+      return '<li><span class="gr-sw gr-c-' + rola(a[0]) + '" aria-hidden="true"></span><span>' + esc(a[0]) + '</span><span class="gr-lv"><b>' + a[1] + '</b> · %' + ehuneko(a[1], oin) + '</span></li>';
+    }).join('');
+    grafikoa = '<div class="gr-stack" aria-hidden="true">' + segmentuak + '</div><ul class="gr-legend">' + legenda + '</ul>';
+  }
+  return '<article class="card gr-card gr-anim' + (g.anitza ? ' gr-card--wide' : '') + '">' + goiburua + grafikoa + '<p class="gr-text">' + azalpena + '</p>' + abisua + '</article>';
+}
+
+function kpiMarraztu() {
+  var c = document.getElementById('emaitza-kpi');
+  if (!c) return;
+  var E = EMAITZAK, n = E.erantzunak;
+  if (!osoa(n) || n <= 0) { c.innerHTML = ''; return; }
+  function bai(z) {
+    var g = E.galderak[z], b = g && Array.isArray(g.aukerak) ? g.aukerak.filter(function (a) { return a[0] === 'Bai'; })[0] : null;
+    return b ? b[1] : null;
+  }
+  var html = '<div class="gr-tile gr-tile--n"><p class="gr-big">' + n + '</p><p class="gr-tl">Inkesta-erantzun</p><p class="gr-tn">' + (testua(E.data) ? 'Azken erantzuna: ' + esc(E.data) + '.' : '') + '</p></div>';
+  [[0, 'Ia erabili gabeko materiala izan dute'], [1, 'Egoera onean dagoen materiala dute orain'], [2, 'Truka zitekeen materiala erosi behar izan dute']].forEach(function (k) {
+    var b = bai(k[0]);
+    if (b === null) return;
+    var p = ehuneko(b, n);
+    html += '<div class="gr-tile gr-anim"><div class="gr-ring" style="--v:' + zenbaki(p) + '"><span>%' + p + '</span></div><p class="gr-tl">' + k[1] + '</p><p class="gr-tn">' + b + ' / ' + n + ' ikasle</p></div>';
+  });
+  c.innerHTML = html;
+}
+
+function grAnimazioa() {
+  var elementuak = document.querySelectorAll('.gr-anim');
+  var murriztua = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (murriztua || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(elementuak, function (el) { el.classList.add('in-view'); });
+    return;
+  }
+  document.documentElement.classList.add('js-anim');
+  var io = new IntersectionObserver(function (sarrerak) {
+    sarrerak.forEach(function (s) { if (s.isIntersecting) { s.target.classList.add('in-view'); io.unobserve(s.target); } });
+  }, { threshold: 0.25 });
+  Array.prototype.forEach.call(elementuak, function (el) { io.observe(el); });
+}
+
+function emaitzaTxartelak() {
+  var E = EMAITZAK;
+  var txartelak = [];
+  txartelak.push({
+    t: 'Ondorio nagusiak',
+    v: testua(E.ondorioak) ? '<span>' + esc(E.ondorioak) + '</span>' : 'emaitzarik ez dago',
+    n: ''
+  });
+  var al = Array.isArray(E.aldaketak) ? E.aldaketak : [];
+  txartelak.push({
+    t: 'Inkestaren ondorioz egindako aldaketak',
+    v: al.length
+      ? '<ul class="list">' + al.map(function (a) {
+          return '<li>' + (testua(a.aurretik) ? '<strong>Aurretik:</strong> ' + esc(a.aurretik) + ' ' : '') + '<strong>Aurkitu dugu:</strong> ' + esc(a.aurkikuntza) + ' <strong>Aldatu dugu:</strong> ' + esc(a.aldaketa) + '</li>';
+        }).join('') + '</ul>'
+      : '<span>Inkestan liburuak izan dira material-mota ohikoena. Horregatik, proba pilotua liburuekin hastea proposatzen dugu. Hau proposamena da, ez egindako proba: ikus <a href="#pilotua">pilotuaren atala</a>.</span>',
+    n: ''
+  });
+  return txartelak;
+}
+
+function marraztuEmaitzak() {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-emaitza-kopurua], #inkesta-kopurua'), function (el) { el.textContent = EMAITZAK.erantzunak; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-emaitza-data]'), function (el) { el.textContent = EMAITZAK.data; });
+  function q(z, aukera) { var g = EMAITZAK.galderak[z]; return g && g.aukerak ? g.aukerak.filter(function (a) { return a[0] === aukera; })[0] : null; }
+  [['q1', 0], ['q2', 1]].forEach(function (p) {
+    var b = q(p[1], 'Bai');
+    if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-' + p[0] + '-bai]'), function (el) { el.textContent = b[1]; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-' + p[0] + '-portz]'), function (el) { el.textContent = ehuneko(b[1], EMAITZAK.erantzunak); });
+  });
+  var lib = EMAITZAK.galderak[3] && EMAITZAK.galderak[3].aukerak ? EMAITZAK.galderak[3].aukerak.filter(function (a) { return a[0] === 'Liburuak'; })[0] : null;
+  if (lib) {
+    var oinL = EMAITZAK.galderak[3].oinarria;
+    var balioak = { kop: lib[1], oin: oinL, pct: ehuneko(lib[1], oinL) };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-liburuak]'), function (el) { el.textContent = balioak[el.getAttribute('data-liburuak')]; });
+  }
+  kpiMarraztu();
+  var g = document.getElementById('galdera-emaitzak');
+  if (g && osoa(EMAITZAK.erantzunak) && EMAITZAK.erantzunak > 0) {
+    g.innerHTML = EMAITZAK.galderak.map(function (q) { return galderaBloke(q, EMAITZAK.erantzunak); }).join('');
+  }
+  var kontenedorea = document.getElementById('emaitza-txartelak');
+  if (kontenedorea) {
+    kontenedorea.innerHTML = emaitzaTxartelak().map(function (c) {
+      return '<article class="card res"><h3>' + esc(c.t) + '</h3><div class="val">' + c.v + '</div>' + (c.n ? '<p class="note">' + esc(c.n) + '</p>' : '') + '</article>';
+    }).join('');
+  }
+  grAnimazioa();
+}
+marraztuEmaitzak();
+
+/* ---------- Kalkulu-orriko datu bizien irakurketa (aukerazkoa) ----------
+   Orria euren kontuan «Fitxategia > Partekatu > Argitaratu web-ean > CSV» bidez argitaratu ondoren,
+   jarri hemen sortutako CSV esteka. Hutsik badago, webguneak EMAITZAK objektuko datu finkoak erabiltzen ditu.
+   Orriko zutabeak: A = data, B..D = 1.-3. galderak, E = materialak (komaz bereizita).
+   Irakurketak huts egiten badu, datu finkoak geratzen dira eta oharra agertzen da. */
+var CSV_ESTEKA = '';
+
+function csvAnalizatu(testua) {
+  var lerroak = [], lerroa = [], eremua = '', kometan = false;
+  for (var i = 0; i < testua.length; i++) {
+    var c = testua[i];
+    if (kometan) {
+      if (c === '"' && testua[i + 1] === '"') { eremua += '"'; i++; }
+      else if (c === '"') kometan = false;
+      else eremua += c;
+    } else if (c === '"') kometan = true;
+    else if (c === ',') { lerroa.push(eremua); eremua = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && testua[i + 1] === '\n') i++;
+      lerroa.push(eremua); eremua = '';
+      if (lerroa.some(function (x) { return x.trim() !== ''; })) lerroak.push(lerroa);
+      lerroa = [];
+    } else eremua += c;
+  }
+  lerroa.push(eremua);
+  if (lerroa.some(function (x) { return x.trim() !== ''; })) lerroak.push(lerroa);
+  return lerroak;
+}
+
+function datuakKalkulatu(lerroak) {
+  var datuak = lerroak.slice(1);          // lehen lerroa goiburuak dira
+  var n = datuak.length;
+  function bakarra(z, aukerak) {
+    var kop = {}, hutsik = 0;
+    aukerak.forEach(function (a) { kop[a] = 0; });
+    datuak.forEach(function (r) {
+      var v = (r[z] || '').trim();
+      if (!v) hutsik++;
+      else if (kop.hasOwnProperty(v)) kop[v]++;
+    });
+    var em = aukerak.map(function (a) { return [a, kop[a]]; }).filter(function (a) { return a[1] > 0; });
+    if (hutsik) em.push(['Erantzun gabe', hutsik]);
+    return em;
+  }
+  var mat = ['Liburuak', 'Kalkulagailuak', 'Kirol-materiala', 'Bestelakoa', 'Bat ere ez'], matKop = {}, matOin = 0;
+  mat.forEach(function (m) { matKop[m] = 0; });
+  datuak.forEach(function (r) {
+    var v = (r[4] || '').trim();
+    if (!v) return;
+    matOin++;
+    v.split(',').forEach(function (o) { o = o.trim(); if (matKop.hasOwnProperty(o)) matKop[o]++; });
+  });
+  var azkena = (datuak[n - 1] && datuak[n - 1][0] || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  var data = azkena ? azkena[3] + '-' + ('0' + azkena[2]).slice(-2) + '-' + ('0' + azkena[1]).slice(-2) : EMAITZAK.data;
+  return {
+    n: n, data: data,
+    q1: bakarra(1, ['Bai', 'Ez', 'Ez dakit', 'Ez dut erantzun nahi']),
+    q2: bakarra(2, ['Bai', 'Ez', 'Ez dakit', 'Ez dut erantzun nahi']),
+    q3: bakarra(3, ['Bai', 'Ez', 'Ez dakit', 'Ez dut erantzun nahi']),
+    q4: mat.map(function (m) { return [m, matKop[m]]; }), q4oin: matOin
+  };
+}
+
+function baiKopurua(em) { var b = em.filter(function (a) { return a[0] === 'Bai'; })[0]; return b ? b[1] : 0; }
+
+function ondorioakIdatzi(d) {
+  return 'Inkestatutako ' + d.n + ' ikasletatik ' + baiKopurua(d.q1) + 'k (%' + ehuneko(baiKopurua(d.q1), d.n) + ') ia erabili gabeko eskola-materiala izan dute azken ikasturtean, eta ' +
+    baiKopurua(d.q2) + 'k (%' + ehuneko(baiKopurua(d.q2), d.n) + ') egoera onean dagoen eta jada erabiltzen ez duten materiala dute orain. ' +
+    baiKopurua(d.q3) + ' ikaslek (%' + ehuneko(baiKopurua(d.q3), d.n) + ') beste norbaitek maileguan edo trukean utz zezakeen materiala erosi behar izan dute. ' +
+    'Datu horiek ez dute frogatzen truke-sistema bat erabiliko luketenik; hori oraindik ez dugu neurtu.';
+}
+
+function datuBizirikJaso() {
+  if (!CSV_ESTEKA || typeof fetch !== 'function') return;
+  fetch(CSV_ESTEKA, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (t) {
+      var lerroak = csvAnalizatu(t);
+      if (lerroak.length < 2) throw new Error('Daturik ez');
+      var d = datuakKalkulatu(lerroak);
+      EMAITZAK.erantzunak = d.n;
+      EMAITZAK.data = d.data;
+      EMAITZAK.galderak[0].aukerak = d.q1;
+      EMAITZAK.galderak[1].aukerak = d.q2;
+      EMAITZAK.galderak[2].aukerak = d.q3;
+      EMAITZAK.galderak[3].aukerak = d.q4;
+      EMAITZAK.galderak[3].oinarria = d.q4oin;
+      EMAITZAK.ondorioak = ondorioakIdatzi(d);
+      marraztuEmaitzak();
+    })
+    .catch(function () {
+      var g = document.getElementById('galdera-emaitzak');
+      if (g) g.insertAdjacentHTML('beforebegin', '<p class="small warn" role="status">Ezin izan dugu kalkulu-orriko azken datuak jaso. Orain erakusten diren datuak <span>' + esc(EMAITZAK.data) + '</span>koak dira.</p>');
+    });
+}
+datuBizirikJaso();
+
+/* ---------- Kostuak ----------
+   unitatePrezioa: zenbaki bat (euro) iturri egiaztatuarekin; null egiaztatu gabe badago.
+   Guztizkoak kopurua × unitatePrezioa dira. Doako elementuetan doakoa: true jarri. */
+var COSTUAK = [
+  { izena: 'Kaxa gardenak (IKEA SAMLA, 22 l, tapa)', azalpena: 'Materiala jasotzeko eta gordetzeko.', kantitatea: '2 unitate', kopurua: 2, unitatePrezioa: 6.99, iturria: { izena: 'IKEA Espainia', url: 'https://www.ikea.com/es/en/p/samla-box-with-lid-transparent-s69440822/' }, data: '2026-12-01' },
+  { izena: 'Errotuladore iraunkorrak (Staedtler Lumocolor 350)', azalpena: 'Etiketak idazteko.', kantitatea: '1 pakete (6 unitate)', kopurua: 1, unitatePrezioa: 14.61, iturria: { izena: 'PcComponentes', url: 'https://www.pccomponentes.com/rotulador-permanente-staedtler-lumocolor-350-pack-6-unidades-punta-biselada' }, data: '2026-12-01' },
+  { izena: 'Kraft kartoizko etiketa zintzilikagarriak', azalpena: 'Materialei zintzilikatzeko eta egoera idazteko.', kantitatea: '100 unitate', kopurua: 1, unitatePrezioa: 6.75, iturria: { izena: 'Dorge Envoltorios', url: 'https://dorgeenvoltorios.com/categoria-producto/etiquetas/etiquetas-colgantes/' }, data: '2026-12-01' },
+  { izena: 'Webgunea eta Google Forms', azalpena: 'Doako tresnak; ez dago erosketarik.', kantitatea: 'Doako tresnak', kopurua: 1, unitatePrezioa: 0, iturria: null, data: null, doakoa: true }
+];
+function eur(n) { return (Math.round(n * 100) / 100).toFixed(2).replace('.', ','); }
+function kostuakMarraztu() {
+  var taula = document.getElementById('kostu-taula');
+  var guztira = document.getElementById('kostu-guztira');
+  if (!taula || !guztira) return;
+  var egiaztatuak = 0, batura = 0;
+  var goiburua = '<div class="row row--goiburua" role="row"><span role="columnheader">Kontzeptua</span><span role="columnheader">Hornitzailea, kantitatea eta egiaztapena</span><span role="columnheader">Prezioa</span></div>';
+  var errenkadak = COSTUAK.map(function (c) {
+    var prezioaDa = typeof c.unitatePrezioa === 'number' && isFinite(c.unitatePrezioa) && c.unitatePrezioa >= 0;
+    var estekaDu = c.iturria && testua(c.iturria.url) && /^https:\/\//.test(c.iturria.url);
+    var ok = prezioaDa && (estekaDu || c.doakoa === true);
+    var guztizkoa = ok ? c.kopurua * c.unitatePrezioa : 0;
+    if (ok) { egiaztatuak++; batura += guztizkoa; }
+    var xehe = '<span><b>Kantitatea:</b> ' + esc(c.kantitatea) + '</span>';
+    if (!c.doakoa) {
+      xehe += '<span><b>Hornitzailea:</b> ' + (estekaDu ? '<a href="' + esc(c.iturria.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.iturria.izena) + '</a>' : 'egiaztatu gabe') + '</span>';
+      xehe += '<span><b>Egiaztapen-data:</b> ' + (testua(c.data) ? esc(c.data) : 'zehaztu gabe') + '</span>';
+      xehe += '<span><b>BEZa eta bidalketa:</b> egiaztatu gabe</span>';
+    }
+    var prezioa = ok
+      ? '<span>' + (c.kopurua > 1 ? '<small>' + c.kopurua + ' × ' + eur(c.unitatePrezioa) + ' €</small>' : '') + '<strong>' + eur(guztizkoa) + ' €</strong></span>'
+      : 'egiaztatu gabe';
+    return '<div class="row" role="row"><div class="k-izena" role="cell"><strong>' + esc(c.izena) + '</strong><span class="small">' + esc(c.azalpena) + '</span></div>' +
+      '<div class="k-xehe" role="cell">' + xehe + '</div>' +
+      '<div class="k-prezioa" role="cell"><span class="k-etik">Prezioa</span>' + prezioa + '</div></div>';
+  }).join('');
+  var guztizkoErrenkada = '<div class="row row--total" role="row"><div class="k-izena" role="cell"><strong>Guztizko partziala</strong><span class="small">BEZa eta bidalketa gabe (egiaztatu gabe)</span></div><div role="cell"></div>' +
+    '<div class="k-prezioa" role="cell"><span class="k-etik">Guztira</span><strong><span data-kostu-guztira>' + eur(batura) + '</span> €</strong></div></div>';
+  taula.innerHTML = goiburua + errenkadak + guztizkoErrenkada;
+  var osoa = egiaztatuak === COSTUAK.length;
+  guztira.innerHTML = '<strong>Guztizko partziala: <span data-kostu-guztira>' + eur(batura) + '</span> €</strong>' +
+    (osoa ? '' : ' (' + egiaztatuak + ' / ' + COSTUAK.length + ' kontzeptu). Falta dena: ' + 'egiaztatu gabe') +
+    '. BEZa eta bidalketa-gastuak ez daude egiaztatuta, eta etiketen 6,75 €-ak ez dira azken fakturaren prezio bermatua. Ikastetxean kaxak edo errotuladorea badaude, gastua txikiagoa izan daiteke. Prezioak erreferentziakoak dira, eta erosi aurretik berriro egiaztatu behar dira.';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kostu-guztira]'), function (el) { el.textContent = eur(batura); });
+}
+kostuakMarraztu();
+
+/* Etiketen argazkiak: bat falta bada, lau markoak ezkutatzen dira (txartelak koherenteak izan daitezen) */
+(function () {
+  var g = document.querySelector('.etik-grid');
+  if (!g) return;
+  function ezkutatu() { g.classList.add('etik-grid--testua'); }
+  Array.prototype.forEach.call(g.querySelectorAll('.etik-argazkia img'), function (i) {
+    if (i.complete && i.naturalWidth === 0) ezkutatu();
+    i.addEventListener('error', ezkutatu);
+  });
+})();
+
+
+</script>
+<script>
+/* Bideoa: mugimendu murriztua nahi duten erabiltzaileentzat ez da automatikoki hasten. */
+(function () {
+  var v = document.getElementById('hero-bideoa');
+  if (!v) return;
+  var errorea = document.getElementById('bideo-errorea');
+  function erroreaErakutsi() { if (errorea) errorea.hidden = false; }
+  v.addEventListener('error', erroreaErakutsi);
+  var iturria = v.querySelector('source');
+  if (iturria) iturria.addEventListener('error', erroreaErakutsi);
+  v.addEventListener('loadeddata', function () { if (errorea) errorea.hidden = true; });
+  var murriztua = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (murriztua) { v.removeAttribute('autoplay'); v.pause(); }
+  else if (v.play) { var p = v.play(); if (p && p.catch) p.catch(function () { /* nabigatzaileak autoplay blokeatu du; kontrolak erabil daitezke */ }); }
+})();
+</script>
+</body>
+</html>
